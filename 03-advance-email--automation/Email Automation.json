@@ -1,0 +1,891 @@
+{
+  "name": "Email Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/10 * * * * *"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1888,
+        608
+      ],
+      "id": "566e6759-219b-44d4-a57b-be0c1b9cfbe8",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "=Subject: {{ $json.Subject }}\nEmail Body:{{ $json.snippet }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Pormotions",
+              "description": "This is an looking to sell me things"
+            },
+            {
+              "category": "Social",
+              "description": "Any email for a Social Media Site like Youtube"
+            },
+            {
+              "category": "Personal",
+              "description": "Any email send from a friend or a family members or something peronal "
+            },
+            {
+              "category": "Sales",
+              "description": "Anything regarding clients sending over documents, sales, etc"
+            },
+            {
+              "category": "Recruitment",
+              "description": "Anyone looking for a Job, or join to our team"
+            },
+            {
+              "category": "Receipts",
+              "description": "These are transaction email for receipts"
+            },
+            {
+              "category": "Misc",
+              "description": "Anything that dosen,t fall with in the other category"
+            },
+            {
+              "category": "Security",
+              "description": "Any email according to the Security "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -1408,
+        512
+      ],
+      "id": "ceab27af-c1a3-4f60-a230-89fefd519a1a",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash-thinking-exp",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1408,
+        976
+      ],
+      "id": "4476552c-d8ef-471c-8c5e-a86ca41d3f58",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_843057937029211691"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        -16
+      ],
+      "id": "1e868877-1d43-43c5-87c4-4dca7cfc269a",
+      "name": "Pormotions",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_9068824566206199212"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        368
+      ],
+      "id": "27329427-3090-4f08-923a-ea1987be2db4",
+      "name": "Personal",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_3387633214356221485"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        560
+      ],
+      "id": "89289ce4-b096-48df-92e0-f90ee1511353",
+      "name": "Sales",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_2176637353373901512"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        752
+      ],
+      "id": "4faab2fe-54cd-4f6f-81a8-fc8caa6c3eaa",
+      "name": "Recruitment",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_5581251802136626667"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        944
+      ],
+      "id": "84a08ecf-eb6c-4ee2-8527-16440860cbd0",
+      "name": "Receipts",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "a44f7a41-098f-497a-b9f8-bfc9497fe646",
+      "name": "Mark a message as read1",
+      "webhookId": "64776877-5476-4e7e-afe6-4aa592549c66",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_3721071038322181181"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        176
+      ],
+      "id": "cac60db2-4ccb-4c90-ad72-e4f8120917d8",
+      "name": "Social",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_333839713477840244"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        1136
+      ],
+      "id": "3c190cda-4707-4db9-91b1-9c1fe6e2c970",
+      "name": "Misc",
+      "webhookId": "e5d0b001-27ec-41e4-8a5f-50a791bee294",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You're an Intelligent Bot at summarizing emails. ",
+              "role": "model"
+            },
+            {
+              "content": "=Subject: {{ $('Gmail Trigger').item.json.Subject }}\nEmailBody: {{ $('Gmail Trigger').item.json.snippet }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        176
+      ],
+      "id": "6f223351-0f2a-41bc-aa00-7296bda9e431",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1UOUvAKI5Pxn9CMz_8FOD90WB5l2kj9ow1mvIEtDv5OA",
+          "mode": "list",
+          "cachedResultName": "Email Summerizer N8N",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UOUvAKI5Pxn9CMz_8FOD90WB5l2kj9ow1mvIEtDv5OA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UOUvAKI5Pxn9CMz_8FOD90WB5l2kj9ow1mvIEtDv5OA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now }}",
+            "ID": "={{ $('Gmail Trigger').item.json.id }}",
+            "Subject Line": "={{ $('Gmail Trigger').item.json.Subject }}",
+            "Summary": "={{ $json.content.parts[0].text }}",
+            "Snippet": "={{ $('Gmail Trigger').item.json.snippet }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subject Line",
+              "displayName": "Subject Line",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        176
+      ],
+      "id": "92e65da2-ce8c-48f5-92a5-952fe9033a50",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8ThaWUBnqcI8hfqW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You're an Intelligent Bot at summarizing emails. Please sign off all emails as follows:\n\nBest:\nAbdul Rehman",
+              "role": "model"
+            },
+            {
+              "content": "=Here's the Email to Reply to: \n\nSubject: {{ $('Gmail Trigger').item.json.Subject }}\nEmailBody: {{ $('Gmail Trigger').item.json.snippet }}\n\nThis email is from: {{ $('Gmail Trigger').item.json.From }}"
+            },
+            {
+              "content": "Please format the data in JSON format:\n{\n\"subject_line\": \"\",\n\"email_body\":\"\"\n}",
+              "role": "model"
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        368
+      ],
+      "id": "cb041769-2f3c-403c-8a5e-60d5627d4d8d",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ JSON.parse($json.candidates[0].content.parts[0].text).subject_line }}",
+        "message": "={{ JSON.parse($json.candidates[0].content.parts[0].text).email_body }}",
+        "options": {
+          "threadId": "={{ $('Gmail Trigger').item.json.threadId }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        368
+      ],
+      "id": "3e4a01fc-dd65-4143-b331-73e963f3b2e0",
+      "name": "Create a draft",
+      "webhookId": "4c717198-b4fc-4e00-9510-796fee9fb8db",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "abdulreehman20@gmail.com",
+        "subject": "=FORWARD:  {{ $('Gmail Trigger').item.json.Subject }}",
+        "message": "={{ $('Gmail Trigger').item.json.snippet }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        944
+      ],
+      "id": "754c6c4d-4eb2-464b-9eff-63ab5d7c969d",
+      "name": "Send a message",
+      "webhookId": "f66453ce-6ac4-4a92-a41a-dc6504ab2bc8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "abdulreehman20@gmail.com",
+        "subject": "=FORWARD:  {{ $('Gmail Trigger').item.json.Subject }}",
+        "message": "={{ $('Gmail Trigger').item.json.snippet }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        752
+      ],
+      "id": "1213293b-d819-4e4e-9d3b-d5a7423f0257",
+      "name": "Send a message1",
+      "webhookId": "f66453ce-6ac4-4a92-a41a-dc6504ab2bc8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You're an Intelligent Bot at replying to sales emails. Please sign off all emails as follows:\n\nBest:\nAbdul Rehman",
+              "role": "model"
+            },
+            {
+              "content": "=Here's the Email to Reply to: \n\nSubject: {{ $('Gmail Trigger').item.json.Subject }}\nEmailBody: {{ $('Gmail Trigger').item.json.snippet }}\n\nThis email is from: {{ $('Gmail Trigger').item.json.From }}"
+            },
+            {
+              "content": "Please format the data in JSON format:\n{\n\"subject_line\": \"\",\n\"email_body\":\"\"\n}",
+              "role": "model"
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        560
+      ],
+      "id": "37d34013-3f21-4c37-b678-79fa4541c40c",
+      "name": "Message a model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "message": "={{ JSON.parse($json.candidates[0].content.parts[0].text).email_body }}",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        560
+      ],
+      "id": "1f0dce35-cd08-4301-95d3-76bb0bcf84a5",
+      "name": "Reply to a message",
+      "webhookId": "110149d4-193d-4b7a-bb44-639cec586473",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        1136
+      ],
+      "id": "7d0defb5-b7ad-498d-b01e-7b21747544d3",
+      "name": "Mark a message as read",
+      "webhookId": "64776877-5476-4e7e-afe6-4aa592549c66",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_7135015505133682625"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        1344
+      ],
+      "id": "cbe23041-a944-4805-b80e-51b8cff823d3",
+      "name": "Security",
+      "webhookId": "a7dbbbe9-ed29-4962-bf1e-9624cf6e2803",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        1344
+      ],
+      "id": "58bfb0c7-aa8e-4209-91e8-49f5bd27440b",
+      "name": "Mark a message as read2",
+      "webhookId": "01ade1de-2aa1-440c-9360-d16b39bd1bda",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Pormotions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Social",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sales",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recruitment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Misc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Security",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pormotions": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personal": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recruitment": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receipts": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Misc": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Security": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "496f5387-2e9b-4586-b6da-f9201c164c95",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b405f8ae697a0f235989a68e40ba3f6f0e13197197a0d1322f0fdeed67cbb5d5"
+  },
+  "id": "cGgjer7nOMh3I3Bm",
+  "tags": []
+}

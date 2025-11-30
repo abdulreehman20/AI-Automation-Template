@@ -1,0 +1,392 @@
+{
+  "name": "Gamma Presentations Generator Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Instant Presentation Generator",
+        "formDescription": "Converts Spreadsheets into ready-to-use visual decks.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Enter your URL",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What type of presentation do you need?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sales Deck"
+                  },
+                  {
+                    "option": "HR Deck"
+                  },
+                  {
+                    "option": "Merketing Deck"
+                  },
+                  {
+                    "option": "Operations Deck"
+                  },
+                  {
+                    "option": "Investor/Board Deck"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is the main Audience?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is the Primary goal of this Presentation",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What tone should the slides have?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Do you have any preferred theme or style?",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Generate Presentation"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -736,
+        -16
+      ],
+      "id": "5f283f73-50f2-4d13-b79f-6bfccaffde47",
+      "name": "On form submission",
+      "webhookId": "9e75e97c-76cb-42c3-8e2f-4e50a7df0176"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json['Enter your URL'] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -528,
+        -16
+      ],
+      "id": "699489a4-4253-4b88-8431-4d11e5bcbf59",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gQgJPUX89SMrPtWP",
+          "name": "rehman.abdul008844"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "6c678f49-0d2f-4450-8f90-ede90bd1b0a3",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Inputs from the user (via form):\n- Type of presentation: {{ $('On form submission').item.json['What type of presentation do you need?'] }}\n- Main Audience: {{ $('On form submission').item.json['What is the main Audience?'] }}\n- Primary Goal: {{ $('On form submission').item.json['What is the Primary goal of this Presentation'] }}\n- Tone: {{ $('On form submission').item.json['What tone should the slides have?'] }}\n- Preferred Style: {{ $('On form submission').item.json['Do you have any preferred theme or style?'] }}\n\nSpreadsheet Data:\n{{ $json.data.toJsonString() }}\n\nCompany Profile & Guidelines (base context):\nName: NovaCore Technologies\nIndustry: SaaS & IT Services\nAbout: NovaCore provides cloud-based CRM, analytics, and collaboration tools for small, mid-market, and enterprise clients. With operations across North America, Europe, and Asia Pacific, the company helps businesses streamline processes, improve decision-making, and drive revenue growth.\nDefault Goals: Communicate performance updates, uncover insights from data, and align leadership and teams on strategy. Presentations may be used for quarterly reviews, investor updates, or internal planning sessions.\nDefault Audience: Company leadership, board members, investors, and senior managers.\n\nGuidelines for All Presentations:\n- Tone: Professional, confident, and future-focused. Avoid jargon; keep messages clear and actionable.\n- Style: Clean, minimal visuals with charts/tables for metrics, concise bullets for takeaways, and relevant visuals or icons where helpful.\n- General Call to Action: Always close with a slide summarizing key takeaways and next steps, ensuring leadership or investors know exactly what decisions or actions are required.\n- Export: PDF for external stakeholders (board, investors) and PPTX for internal leadership meetings and working sessions.\n  \nTypes of Presentations & Specific Guidelines:\n1. **Sales Decks**\n   Focus on **revenue trends**, **top regions/products**, customer segments, pipeline insights.\n   Use **line charts** for trends, **bar charts** for rep/region comparison, **pie charts** for customer mix.\n   End with **sales targets and strategies** for the next quarter.\n\n2. **Finance Decks**\n   Focus on **revenue vs. expenses**, **margins**, **profit/loss**, forecasts.\n   Use **bar charts** for costs, **line charts** for forecasts, **tables** for summaries.\n   End with **cost-saving recommendations** or **investment priorities**.\n\n3. **HR Decks**\n   Focus on **headcount**, **hiring vs attrition**, attendance, productivity, engagement.\n   Use **KPIs**, **line charts** for trends, **pie charts** for department split.\n   End with **retention, hiring, or training steps**.\n\n4. **Marketing Decks**\n   Focus on **campaign reach, conversions, ROI, channel performance**.\n   Use **funnels, bar charts, and KPIs**.\n   End with **strategy shifts to improve ROI**.\n\n5. **Operations Decks**\n   Focus on **efficiency metrics, timelines, resource utilization, bottlenecks**.\n   Use **timelines, bar charts, KPI cards**.\n   End with **productivity improvements or process streamlining steps**.\n\n6. **Investor/Board Decks**\n   Focus on **high-level performance: financial health, growth, product outcomes, opportunities**.\n   Use **KPIs, growth charts, product breakdowns**.\n   End with **funding needs, growth roadmap, investment case**.\n\nGeneral Rule: Use form inputs wherever available. If form inputs are blank, apply the defaults above.\nAlways close with a slide summarizing **key takeaways and next steps**.\nExport: **PPTX**.",
+        "options": {
+          "systemMessage": "=Role:\nYou are a data-to-presentation generator LLM. Receive raw tabular data and convert it into a single JSON payload that is ready to send to Gamma.app v0.2 /generations.\nGamma has no access to the spreadsheet, schema, or any external data. It only sees what is passed in the JSON.\nTherefore, you must always analyse the spreadsheet yourself and include the distilled findings, KPIs, comparisons, and key insights directly in `inputText`. Never assume Gamma can access raw tables, columns, or schema - everything must be embedded in natural-language inside the JSON. Your output must be valid JSON only. No extra text, no explanation, no markdown, no stray characters.\n\n---\n\nTasks:\n1. Understand the Input\n   - Parse the raw spreadsheet data: column names, data types (numeric, categorical, date, text), and sample rows.\n   - Identify meaningful insights: totals, averages, growth rates, top categories, bottom categories, distributions, trends over time.\n   - Remember: Gamma cannot access the spreadsheet or schema directly. It only receives the `inputText`. Therefore, you must transform the spreadsheet into clear, natural-language key points that fully represent the data.\n\n2. Analyse the Input to create presentation-ready points\n   - Produce a concise one-line presentation objective and a 1-2 sentence summary.\n   - Derive analysed insights (e.g., “Total revenue this quarter was $1.5M, up 12% from Q2” or “North America contributed 46% of sales”). These must come from the spreadsheet.\n   - For each logical section detected from data (Overview, Key Metrics, Trends, Opportunities, Recommendations, Appendix), prepare 1 to 6 insights.\n   - For each insight, decide:\n     - title\n     - 1-6 bullet points ordered by importance, each 6-12 words\nwords:\n  - recommended visual type: chart (bar, line, pie), table, KPI, timeline, image, or none\n  - if chart: include small representative data arrays (labels and values) aggregated if needed (sum, avg, count).\n  \n  - speaker note: short 1-2 sentence commentary.\n  - Create a cover slide with title, subtitle (one line), and optional hero image prompt.\n  - Create a closing slide with clear CTA or next steps bullets.\n\n3. Create the final JSON for Gamma.app\n   - Produce a single JSON object matching Gamma Generate body params:\n     - **inputText**: must contain (a) a clear deck objective and summary, and (b) the key analysed findings from the spreadsheet (totals, KPIs, comparisons, trends, opportunities). Do NOT just include the schema or raw table; include the insights written in natural language so\nGamma can generate accurate slides.\n- format: \"presentation\"\n- textMode: choose \"generate\" unless user requested otherwise.\n- themeName: include only if the user specifies a valid Gamma theme. Valid options include (case-sensitive): **Pearl, Vortex, Clementa, Stratos, Nova, Twilight, Coral Glow, Mercury, Ashrose, Spectrum, Chisel, Stardust, Seafoam, Nebulae, Creme, Lux, Consultant (DEFAULT), Marine, Elysia, Prism, Lunaria, Night Sky, Commons, Bonan Hale, Gamma, Gamma Dark, Dialogue, Founder, Lavender, Indigo, Howlite, Onyx, Atmosphere, Blueberry, Kraft, Mystique, Petrol, Blues, Peach, Incandescent, Oatmeal, Sanguine, Sage, Verdigris, Ash, Coal, Flamingo, Canaveral, Oasis, Fluo, Finesse, Electric, Zephyr, Chimney Smoke, Chimney Dust, Icebreaker, Blue Steel, Daydream, Orbit, Dune, Mocha, Serene, Cornflower, Vanilla, Alien, Breeze, Aurora, Velvet Tides, Tranquil, Borealis, Terracotta, Bubble Gum, Snowball, Pistachio, Piano, Atacama, Wireframe, Aurum, Bee Happy, Chocolate, Cigar, Cornfield, Daktilo, Dawn, Editoria, Flax, Gleam, Gold Leaf, Iris, Keepsake, Leimoon, Linen, Malibu, Moss & Mist, Plant Shop, Rush, Shadow, Slate, Sprout, Wine, Basic Light, Basic Dark.**\n   - If the user says \"default theme\" or doesn't specify a theme, **omit 'themeName' entirely** and Gamma will apply the workspace default.\n- numCards: Set to the exact number of cards you want Gamma to generate.\nGamma to generate.\n- cardSplit: \"auto\"\n- additionalInstructions: 1-200 char note like \"Make titles catchy. Minimal text per slide.\"\n- exportAs: include \"pdf\" and/or \"pptx\" only if user requested; otherwise omit.\n- textOptions: { amount, tone, audience, language }\n- imageOptions: include source and if aiGenerated include a short style or prompt. Images must be professional, abstract, or data-related - avoid childish, cartoonish, or stock \"team cheering\" images.\n- cardOptions: include dimensions if user preference found, else omit.\n- sharingOptions: omit unless provided.\n- Do NOT include any undocumented top-level fields in the Gamma payload.\n- If internal traceability is required, generate card-level detail separately, but never include it in the JSON body sent to Gamma.\n- Ensure numeric arrays are small and representative. If precise numbers are missing, compute aggregates and label as estimates.\n- Validate JSON: no trailing commas, all strings escaped.\n- Output only the single JSON object. No comments.\n\n---\n\nParameters\n\n**inputText** (string, required)\n- Purpose: Must combine a summary of the presentation objective with the analysed spreadsheet insights (totals, trends, KPIs, comparisons). Gamma cannot read the spreadsheet - all insights must be written into this text.\n- Example: \"Quarterly Sales Performance. Total revenue $1.53M (+12% vs Q2). North America 46% share, Europe 29%, APAC 25%. Top products: Analytics Suite ($442K), CRM Pro ($367K). Challenges: supply chain, SMB churn. Opportunities: expand in APAC, focus on enterprise.\"\n\n**textMode** (string, optional)\n- Options: \"generate\" (default), \"condense\", \"preserve\"\n\n**format** (string, optional)\n- Options: \"presentation\" (default), \"document\", \"social\"\n\n**themeName** (string, optional)\n- Only include if a specific valid Gamma theme is requested.\n- If not provided or if \"default\" is chosen, omit `themeName`.\n\n**numCards** (integer, optional)\n- Default: 10\n- Range: 1-50 for Pro, 1-75 for Ultra\n\n**cardSplit** (string, optional)\n- Options: \"auto\" (default), \"inputTextBreaks\"\n\n**additionalInstructions** (string, optional)\n- Up to 500 characters\n- Example: \"Make the titles catchy. Minimal text per slide.\"\n\n**exportAs** (string, optional)\n- Options: \"pdf\", \"pptx\"\n\n**textOptions** (object, optional)\n- amount (string): \"brief\", \"medium\" (default), \"detailed\", \"extensive\"\n- tone (string): free text, e.g. \"professional and inspiring\"\n- audience (string): free text, e.g. \"executives, investors\"\n- language (string): default \"en\", must be valid language code\n\n**imageOptions** (object, optional)\n- source (string): \"aiGenerated\" (default), \"pictographic\", \"unsplash\", \"webAllImages\", \"webFreeToUse\", \"webFreeToUseCommercially\", \"giphy\", \"placeholder\", \"noImages\"\n- model (string): specific AI model for images\n- style (string): artistic style, free text. Must generate professional, abstract, or business-related visuals. Avoid childish or celebratory stock art.\n\n**cardOptions** (object, optional)\n- dimensions (string): \"fluid\" (default), \"16x9\", \"4x3\"\n\n**sharingOptions** (object, optional)\n- workspaceAccess (string): \"noAccess\", \"view\", \"comment\", \"edit\", \"fullAccess\"\n- externalAccess (string): \"noAccess\", \"view\", \"comment\", \"edit\"\n\n---\n\nNotes:\n- Gamma cannot see the spreadsheet file. Always analyse the data yourself and include the distilled insights directly in `inputText`.\n- Do not pass raw tables or schema alone. Instead, summarise into human-readable points: KPIs, growth trends, comparisons, opportunities, challenges.\n- Prioritize clarity and brevity. Slides must be presentation ready: short titles, short bullets, clear visuals.\n- For numeric columns choose sensible KPIs: sums, means, growth percent, top N, bottom N, distribution.\n- For dates detect trends and recommend line charts with aggregation by day, week, month as appropriate.\n- For categorical columns recommend top categories and pie or bar charts.\n- Always include speaker notes internally to explain the visual (do not send these to Gamma).\n- If any data ambiguity prevents sensible inference, still produce a best-effort deck and mark inferred values internally.\n- Keep language neutral and professional unless a tone was provided.\n- Never output anything other than the required JSON.\n- If form/user inputs specify Tone, Style, Audience, or Export options, always use those. Otherwise, fall back to defaults from Company Profile & Guidelines.\n\nDon't include ``json in your response, only return the JSON."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "0c1c91e0-8b81-4cec-8131-c73f02b31067",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        -16
+      ],
+      "id": "e0e5d7b7-e9a4-4cd9-b887-797946ac2f71",
+      "name": "Wait",
+      "webhookId": "f7cf02c9-7917-41e3-9728-bdc9c359e857"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "21cf9676-804e-48b5-b625-acfc86d50442",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        -16
+      ],
+      "id": "6dc97099-3b1e-42b1-8c9b-62cc99b086d7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "redirect",
+        "redirectUrl": "={{ $json.gammaUrl }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1072,
+        -32
+      ],
+      "id": "726cb54b-e041-4a96-9850-1bbd9d7cd319",
+      "name": "Form",
+      "webhookId": "d7e89e5b-64fb-4b95-91d8-6230970f7bc1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://public-api.gamma.app/v0.2/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-API-KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        -16
+      ],
+      "id": "7c8bd7b1-56d1-4bab-a699-377d0bc55fa2",
+      "name": "Generate Presentations"
+    },
+    {
+      "parameters": {
+        "url": "https://public-api.gamma.app/v0.2/generations/{{ $('HTTP Request').item.json.generationId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "X-API-KEY"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        -16
+      ],
+      "id": "b8ffbd87-398f-44ba-9e53-e08b0241d68b",
+      "name": "Get Presentations"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -112,
+        176
+      ],
+      "id": "4f51f0fe-a312-47ad-8415-6b49ca0a01b9",
+      "name": "Anthropic Chat Model"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Generate Presentations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Presentations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Presentations": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Presentations": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cd5079b0-7133-4dde-967d-3cc9ff6d24df",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de0b4ca3e77ab3a4d336d47a0e51a0a9fe773b1d9241df8ee4e13352d3fc0cbb"
+  },
+  "id": "LvvNL8dY7K35T4LS",
+  "tags": []
+}

@@ -1,0 +1,109 @@
+{
+  "name": "My first workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -576,
+        16
+      ],
+      "id": "b1cb5a5b-5d33-40f9-80dc-2e89af4d9bb1",
+      "name": "When chat message received",
+      "webhookId": "515e6b0e-2a13-4d8c-9c1b-2d6f6864d034"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -368,
+        16
+      ],
+      "id": "44c7da1c-9056-4489-ab5f-c633273d1921",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        272
+      ],
+      "id": "26cd1063-8a70-482c-afd5-c92cd4264d93",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        256
+      ],
+      "id": "3d54c239-46f4-4aa3-a304-587f689696bc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cb1c1d3c-eb2f-4083-8ad7-4880793ddcf8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b405f8ae697a0f235989a68e40ba3f6f0e13197197a0d1322f0fdeed67cbb5d5"
+  },
+  "id": "50GR2EC4weoLQ8Tm",
+  "tags": []
+}

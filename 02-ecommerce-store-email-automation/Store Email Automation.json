@@ -1,0 +1,332 @@
+{
+  "name": "Store Email Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "inputText": "={{ $json.snippet }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "order",
+              "description": "When any email come with the text including new order  it will seperated"
+            },
+            {
+              "category": "inquiry",
+              "description": "If any email include word inquiry or customer asking any type of question, need to seperate"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        352
+      ],
+      "id": "af066fe1-c7c9-4702-ac1b-ac3938aa8183",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/10* * * * *"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -176,
+        352
+      ],
+      "id": "d216b850-03af-4b9a-a337-d747ef7f908f",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        112,
+        576
+      ],
+      "id": "0ea09fc0-788a-4f00-8353-f27ee3c3c921",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You can act as a copywriter and my personal Gmail assistant.\n\nYou will reply to this email: {{ $json.snippet }}\n\nYou have to give me reply in two type:\n- One you give subject line \n- one is inner response.",
+              "role": "model"
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        544,
+        256
+      ],
+      "id": "3051d09d-8e2a-4322-be99-28ba0f146e72",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        256
+      ],
+      "id": "1df6ae22-919c-46b5-ab43-5337c8241d6f",
+      "name": "Create a draft",
+      "webhookId": "fa396cba-803e-44fc-91e2-2f6be4af17bc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.candidates[0].content.parts[0].text;\n// Remove any leading/trailing whitespace and parse the JSON\nconst arr = JSON.parse(text.trim());\n// Take the first object in the array\nreturn [\n  {\n    json: {\n      subject: arr[0].subject,\n      message: arr[0].body\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        256
+      ],
+      "id": "1f692779-6b5f-42eb-ad22-e631887a50fa",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You can act as a copywriter and my personal Gmail assistant.\n\nYou will reply to this email: {{ $json.snippet }}\n\nYou have to give me reply in two type:\n- One you give subject line \n- one is inner response.",
+              "role": "model"
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        544,
+        448
+      ],
+      "id": "43ece347-1b9d-46db-8310-26757b101430",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XQ83Mz0f87ucVV2R",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.candidates[0].content.parts[0].text;\n// Remove any leading/trailing whitespace and parse the JSON\nconst arr = JSON.parse(text.trim());\n// Take the first object in the array\nreturn [\n  {\n    json: {\n      subject: arr[0].subject,\n      message: arr[0].body\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        448
+      ],
+      "id": "5d28a53d-eaa1-4126-8606-b1275e85d0d5",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        448
+      ],
+      "id": "8cdac532-62b2-4436-985d-715c358c4da0",
+      "name": "Create a draft1",
+      "webhookId": "fa396cba-803e-44fc-91e2-2f6be4af17bc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qRQsFNIpxMVYBgLS",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Automatic Email Responder\nYe workflow store owners ko help krta he, ets suppose apka koye store he and ap chate ho ke apke koye hi new order aye koye bhi iquriry aye to ai agent apke email ko read kre and then uska response generate krke draft mn add kr do and then ap just usko dekho and email send kr do\n",
+        "width": 512,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1680,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "43650763-136f-492e-ab21-794184c6a516",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Create a draft1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "58da0a90-46cc-4f7a-ab1f-17d6915de774",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b405f8ae697a0f235989a68e40ba3f6f0e13197197a0d1322f0fdeed67cbb5d5"
+  },
+  "id": "4VTWceT6q79bDj3n",
+  "tags": []
+}
